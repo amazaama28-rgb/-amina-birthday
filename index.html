@@ -6,18 +6,21 @@
   <title>01/01 — إلى أمينة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-night: #071110;
-      --bg-emerald: #0e2421;
-      --bg-velvet: #1b0d14;
-      --gold-1: #fff0c2;
-      --gold-2: #e5be6b;
-      --gold-3: #a87b2d;
-      --gold-line: rgba(229, 190, 107, 0.34);
-      --ivory: #fbf6ec;
-      --soft: #d7cfc0;
+      --burgundy-deep: #2a040a;
+      --burgundy-mid: #4e0914;
+      --burgundy-velvet: #6d101f;
+      --seal-dark: #4c0712;
+      --seal-light: #9e2236;
+      --cream: #f4ead5;
+      --cream-soft: #eadbc0;
+      --ink: #2b1317;
+      --ink-muted: #5e3b42;
+      --gold-1: #fff1c4;
+      --gold-2: #dfb663;
+      --gold-3: #9e7124;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,22 +29,12 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 50% 0%, rgba(229, 190, 107, 0.14), transparent 48%),
-        radial-gradient(circle at 15% 80%, rgba(27, 13, 20, 0.72), transparent 55%),
-        linear-gradient(165deg, var(--bg-emerald) 0%, var(--bg-night) 55%, #050809 100%);
-      color: var(--ivory);
+        radial-gradient(circle at 50% 10%, rgba(165, 34, 56, 0.28), transparent 52%),
+        linear-gradient(180deg, #36050d 0%, #1d0207 55%, #120104 100%);
+      color: var(--ink);
       font-family: 'Amiri', serif;
       overflow-x: hidden;
       position: relative;
-    }
-
-    #sparkles {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
     }
 
     .gold-num {
@@ -53,29 +46,29 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: goldShine 6s linear infinite;
+      animation: goldShift 6s linear infinite;
       display: inline-block;
     }
 
-    @keyframes goldShine {
+    @keyframes goldShift {
       0% { background-position: 0% center; }
       100% { background-position: 220% center; }
     }
 
-    /* بوابة الافتتاح */
+    /* بوابة الظرف والختم الشمعي */
     #gate {
       position: fixed;
       inset: 0;
-      z-index: 30;
+      z-index: 40;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 22px;
       background:
-        radial-gradient(circle at 50% 25%, rgba(229, 190, 107, 0.14), transparent 52%),
-        linear-gradient(180deg, rgba(8, 21, 19, 0.96), rgba(5, 9, 11, 0.99));
-      backdrop-filter: blur(12px);
-      transition: opacity 1s ease, visibility 1s ease;
+        radial-gradient(circle at 50% 25%, rgba(130, 18, 36, 0.35), transparent 55%),
+        linear-gradient(180deg, #2d040b 0%, #160205 100%);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
     }
 
     #gate.hidden {
@@ -84,146 +77,220 @@
       pointer-events: none;
     }
 
-    .gate-card {
-      width: min(100%, 620px);
-      padding: clamp(30px, 6vw, 54px) clamp(22px, 5vw, 44px);
-      border-radius: 32px;
-      border: 1px solid var(--gold-line);
-      background: rgba(10, 22, 20, 0.72);
-      box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.72),
-        inset 0 0 0 1px rgba(255, 240, 194, 0.08);
+    .envelope-gate {
+      width: min(100%, 440px);
+      position: relative;
+      padding-top: 86px;
+    }
+
+    .lace-preview {
+      margin: 0 auto -42px;
+      width: 90%;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 26px 20px 56px;
+      border-radius: 18px 18px 0 0;
       text-align: center;
       position: relative;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+      border: 8px double rgba(173, 136, 98, 0.35);
+    }
+
+    .lace-preview::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 22px 22px 0 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12px 12px, transparent 6px, var(--cream) 6.5px) 0 0 / 24px 24px repeat-x;
     }
 
     .gate-date {
-      font-size: clamp(2.1rem, 7vw, 3.3rem);
-      margin-bottom: 10px;
-      filter: drop-shadow(0 0 18px rgba(229, 190, 107, 0.25));
+      font-size: clamp(1.9rem, 6vw, 2.7rem);
+      margin-bottom: 6px;
+      filter: drop-shadow(0 2px 6px rgba(158, 113, 36, 0.35));
     }
 
     .gate-to {
       font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(1.9rem, 5.5vw, 2.8rem);
-      color: var(--gold-1);
-      margin-bottom: 16px;
+      font-size: clamp(1.6rem, 5vw, 2.25rem);
+      color: var(--burgundy-mid);
+      margin-bottom: 8px;
     }
 
-    .gate-verses {
-      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
-      line-height: 2.15;
-      color: var(--ivory);
-      margin-bottom: 30px;
+    .gate-intro {
+      font-size: clamp(1.15rem, 3.4vw, 1.45rem);
+      line-height: 1.9;
+      color: var(--ink-muted);
     }
 
-    .open-btn {
-      font-family: 'Aref Ruqaa', serif;
-      font-size: 1.25rem;
-      padding: 13px 38px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-2);
-      background: linear-gradient(135deg, rgba(229, 190, 107, 0.24), rgba(168, 123, 45, 0.12));
-      color: var(--gold-1);
+    .envelope-pocket {
+      position: relative;
+      z-index: 3;
+      height: 225px;
+      border-radius: 0 0 22px 22px;
+      background:
+        linear-gradient(155deg, var(--burgundy-velvet), var(--burgundy-deep));
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 224, 185, 0.16);
+      overflow: hidden;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(32deg, rgba(0, 0, 0, 0.26) 50%, transparent 50%),
+        linear-gradient(-32deg, rgba(0, 0, 0, 0.22) 50%, transparent 50%);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 5;
+      margin: -146px auto 0;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 214, 178, 0.25);
+      background: radial-gradient(circle at 32% 28%, var(--seal-light), var(--burgundy-mid) 58%, var(--seal-dark) 100%);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.65),
+        inset 0 2px 6px rgba(255, 225, 205, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
       cursor: pointer;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 0 28px rgba(229, 190, 107, 0.18);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .open-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 38px rgba(229, 190, 107, 0.32);
+    .wax-seal:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78), 0 0 24px rgba(223, 182, 99, 0.28);
     }
 
-    /* الصفحة الرئيسية */
+    .seal-flower {
+      font-size: 1.7rem;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .seal-text {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* البطاقة الرئيسية بدانتيل كلاسيكي */
     main {
       position: relative;
       z-index: 5;
-      width: min(100%, 840px);
+      width: min(100%, 760px);
       margin: 0 auto;
-      padding: 64px 20px 136px;
+      padding: 46px 16px 132px;
     }
 
-    .letter-shell {
-      border-radius: 34px;
-      padding: clamp(28px, 6vw, 60px) clamp(20px, 5vw, 54px);
-      border: 1px solid var(--gold-line);
-      background:
-        linear-gradient(180deg, rgba(14, 30, 28, 0.78), rgba(9, 16, 18, 0.88));
-      backdrop-filter: blur(14px);
-      box-shadow:
-        0 34px 90px rgba(0, 0, 0, 0.68),
-        inset 0 0 0 1px rgba(255, 240, 194, 0.08);
-    }
-
-    .top-badge {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .top-badge .gold-num {
-      font-size: clamp(2.2rem, 6vw, 3.2rem);
-      padding: 4px 22px;
-      border-bottom: 1px solid var(--gold-line);
-    }
-
-    .salutation {
-      text-align: center;
-      font-family: 'Aref Ruqaa', serif;
-      font-size: clamp(2rem, 5.6vw, 3rem);
-      color: var(--gold-1);
-      margin-bottom: 14px;
-    }
-
-    .intro-couple {
-      text-align: center;
-      font-size: clamp(1.38rem, 3.6vw, 1.88rem);
-      line-height: 2.15;
-      color: var(--soft);
-      margin-bottom: 24px;
-    }
-
-    .ornament {
-      width: min(280px, 75%);
-      height: 1px;
-      margin: 26px auto 34px;
-      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+    .lace-card {
       position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+        linear-gradient(180deg, var(--cream) 0%, var(--cream-soft) 100%);
+      color: var(--ink);
+      border-radius: 26px;
+      padding: clamp(34px, 7vw, 64px) clamp(22px, 6vw, 56px);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.75),
+        inset 0 0 0 2px rgba(132, 24, 42, 0.22),
+        inset 0 0 0 10px var(--cream),
+        inset 0 0 0 12px rgba(186, 145, 82, 0.45);
+      transform: translateY(36px);
+      opacity: 0;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
     }
 
-    .ornament::after {
-      content: "✦";
+    body.opened .lace-card {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* حواف دانتيل مخرّمة */
+    .lace-card::before {
+      content: "";
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -54%);
-      color: var(--gold-1);
-      background: #0d1d1c;
-      padding: 0 12px;
-      font-size: 0.95rem;
+      inset: -10px;
+      border-radius: 34px;
+      pointer-events: none;
+      border: 10px dashed rgba(244, 234, 213, 0.92);
+      box-shadow: 0 0 0 2px rgba(223, 182, 99, 0.38);
     }
 
-    .poem-list {
+    .card-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .card-date {
+      font-size: clamp(2.2rem, 7vw, 3.3rem);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 2px 8px rgba(158, 113, 36, 0.28));
+    }
+
+    .card-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(2rem, 5.8vw, 3rem);
+      color: var(--burgundy-mid);
+      margin-bottom: 10px;
+    }
+
+    .card-opening {
+      font-size: clamp(1.32rem, 3.6vw, 1.82rem);
+      line-height: 2.1;
+      color: var(--ink-muted);
+    }
+
+    .rose-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 24px 0 32px;
+      color: var(--burgundy-velvet);
+    }
+
+    .rose-divider::before,
+    .rose-divider::after {
+      content: "";
+      flex: 1;
+      max-width: 180px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(109, 16, 31, 0.55), transparent);
+    }
+
+    .poem {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 18px;
     }
 
     .verse {
       text-align: center;
-      font-size: clamp(1.42rem, 3.8vw, 2.02rem);
-      line-height: 2.05;
-      color: var(--ivory);
-      padding: 14px 16px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.018);
-      border: 1px solid rgba(229, 190, 107, 0.12);
+      font-size: clamp(1.34rem, 3.7vw, 1.92rem);
+      line-height: 2.02;
+      color: var(--ink);
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(109, 16, 31, 0.035);
+      border-bottom: 1px solid rgba(158, 113, 36, 0.22);
       opacity: 0;
-      transform: translateY(22px);
-      filter: blur(4px);
-      transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 1.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(18px);
+      filter: blur(3px);
+      transition: opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 1.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .verse.show {
@@ -232,81 +299,80 @@
       filter: blur(0);
     }
 
-    .verse .line {
+    .verse span {
       display: block;
     }
 
-    .actions-row {
-      margin-top: 36px;
+    .card-footer-actions {
+      margin-top: 32px;
       display: flex;
       justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .soft-btn {
+    .replay-btn {
       font-family: 'Tajawal', sans-serif;
-      font-size: 0.95rem;
-      padding: 10px 22px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 24px;
       border-radius: 999px;
-      border: 1px solid var(--gold-line);
-      background: rgba(229, 190, 107, 0.1);
-      color: var(--gold-1);
+      border: 1px solid rgba(109, 16, 31, 0.45);
+      background: rgba(109, 16, 31, 0.09);
+      color: var(--burgundy-mid);
       cursor: pointer;
       transition: background 0.25s ease;
     }
 
-    .soft-btn:hover {
-      background: rgba(229, 190, 107, 0.22);
+    .replay-btn:hover {
+      background: rgba(109, 16, 31, 0.18);
     }
 
-    /* شريط الموسيقى */
-    .music-bar {
+    /* شريط الموسيقى العنّابي الذهبي */
+    .audio-bar {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 25;
-      width: min(94%, 560px);
+      z-index: 30;
+      width: min(94%, 580px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid var(--gold-line);
-      background: rgba(7, 15, 14, 0.9);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+      background: rgba(42, 4, 10, 0.92);
+      border: 1px solid rgba(223, 182, 99, 0.42);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       font-family: 'Tajawal', sans-serif;
     }
 
-    .music-info {
+    .audio-meta {
       min-width: 0;
     }
 
-    .music-title {
-      font-size: 0.92rem;
-      color: var(--gold-1);
+    .audio-name {
+      font-size: 0.86rem;
       font-weight: 700;
+      color: var(--gold-1);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .music-sub {
-      font-size: 0.78rem;
-      color: var(--soft);
+    .audio-state {
+      font-size: 0.76rem;
+      color: var(--cream-soft);
     }
 
-    .music-btn {
+    .audio-btn {
       font-family: 'Tajawal', sans-serif;
       font-weight: 700;
-      font-size: 0.86rem;
-      padding: 8px 16px;
+      font-size: 0.84rem;
+      padding: 7px 16px;
       border-radius: 999px;
       border: 1px solid var(--gold-2);
-      background: rgba(229, 190, 107, 0.18);
+      background: rgba(223, 182, 99, 0.18);
       color: var(--gold-1);
       cursor: pointer;
       flex-shrink: 0;
@@ -314,182 +380,147 @@
   </style>
 </head>
 <body>
-  <canvas id="sparkles"></canvas>
-
-  <!-- ارفع ملف الموسيقى بجانب index.html بهذا الاسم -->
-  <audio id="bgMusic" src="./birthday-music.mp3" loop preload="auto"></audio>
+  <audio
+    id="bgMusic"
+    src="./Babylone%20-%20Kahlet%20layoun%20%D9%83%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D9%8A%D9%88%D9%86%20(Acoustic%20version%202024)-469004.mp3"
+    loop
+    preload="auto"
+  ></audio>
 
   <section id="gate">
-    <div class="gate-card">
-      <div class="gate-date"><span class="gold-num">01/01</span></div>
-      <div class="gate-to">إلى أمينة..</div>
-      <p class="gate-verses">
-        زَيْتُونَةُ الحُبِّ تَهْدِيكِ الدُّعَاءَ ضُحًى<br />
-        يَا مَنْ بِذِكْرَاكِ يَصْفُو القَلْبُ وَالأُفُقُ
-      </p>
-      <button id="openBtn" class="open-btn" type="button">افتح الرسالة</button>
+    <div class="envelope-gate">
+      <div class="lace-preview">
+        <div class="gate-date"><span class="gold-num">01/01</span></div>
+        <div class="gate-to">إلى أمينة..</div>
+        <p class="gate-intro">
+          زَيْتُونَةُ الحُبِّ تَهْدِيكِ الدُّعَاءَ ضُحًى<br />
+          يَا مَنْ بِذِكْرَاكِ يَصْفُو القَلْبُ وَالأُفُقُ
+        </p>
+      </div>
+      <div class="envelope-pocket"></div>
+      <button id="openSeal" class="wax-seal" type="button" aria-label="افتح الرسالة">
+        <span class="seal-flower">✿</span>
+        <span class="seal-text">افتحها</span>
+      </button>
     </div>
   </section>
 
   <main>
-    <article class="letter-shell">
-      <div class="top-badge">
-        <span class="gold-num">01/01</span>
-      </div>
+    <article class="lace-card">
+      <header class="card-header">
+        <div class="card-date"><span class="gold-num">01/01</span></div>
+        <h1 class="card-title">إلى أمينة..</h1>
+        <p class="card-opening">
+          زَيْتُونَةُ الحُبِّ تَهْدِيكِ الدُّعَاءَ ضُحًى<br />
+          يَا مَنْ بِذِكْرَاكِ يَصْفُو القَلْبُ وَالأُفُقُ
+        </p>
+      </header>
 
-      <h1 class="salutation">إلى أمينة..</h1>
-      <p class="intro-couple">
-        زَيْتُونَةُ الحُبِّ تَهْدِيكِ الدُّعَاءَ ضُحًى<br />
-        يَا مَنْ بِذِكْرَاكِ يَصْفُو القَلْبُ وَالأُفُقُ
-      </p>
+      <div class="rose-divider">✦</div>
 
-      <div class="ornament"></div>
+      <section class="poem">
+        <div class="verse">
+          <span>يا أَمِينَةَ المَجْدِ، إِنَّ العُمْرَ مُؤْتَلِقٌ</span>
+          <span>بِاسْمِكِ السَّامِي، وَفِي أَرْجَائِهِ الأَلَقُ</span>
+        </div>
+        <div class="verse">
+          <span>أَجْرَى الإِلَهُ عَلَيْكِ النُّورَ مُتَّصِلاً</span>
+          <span>فَعَبْدُ نُورٍ سَنَا يَهْدِي وَيَنْطَلِقُ</span>
+        </div>
+        <div class="verse">
+          <span>وَالرِّيمُ فِي طَرْفِهَا حُسْنٌ يُعَطِّرُنَا</span>
+          <span>مَا أَبْدَعَ اللَّحْظَ فِي عَيْنَيْكِ يَأْتَلِقُ</span>
+        </div>
+        <div class="verse">
+          <span>وَإِنْ تَسَامَى عَدُوٌّ رَامَ غَايَتَنَا</span>
+          <span>سَحَقْتِ بِاسْمِ «إِسْحَاقَ» مَنْ مَرَقُوا</span>
+        </div>
+        <div class="verse">
+          <span>وَلِلنَّجْوَى دُعَاءٌ لَا يَرُدُّ بِهِ</span>
+          <span>رَبُّ السَّمَاوَاتِ مَنْ بِالصِّدْقِ قَدْ صَدَقُوا</span>
+        </div>
+        <div class="verse">
+          <span>وَعُمْرُكِ المَيمُونُ فِي «عُمَرٍ» سَنَا</span>
+          <span>رُكْنٌ وَسِتْرٌ، وَبِالإِحْسَانِ مُعْتَنِقُ</span>
+        </div>
+        <div class="verse">
+          <span>هَذِي التَّهَانِي مِنَ الأَهْلِ الكِرَامِ لَكُمْ</span>
+          <span>مِنْ آلِ بَيْتٍ لَهُمْ فِي الفَضْلِ مُرْتَفَقُ</span>
+        </div>
+        <div class="verse">
+          <span>مِيلَادُكِ السَّعِيدُ عِيدٌ لِقَلْبِنَا</span>
+          <span>دُمْتِ النَّعِيمَ الَّذِي فِي الرُّوحِ يَنْعَتِقُ</span>
+        </div>
+      </section>
 
-      <div id="poemList" class="poem-list">
-        <div class="verse">
-          <span class="line">يا أَمِينَةَ المَجْدِ، إِنَّ العُمْرَ مُؤْتَلِقٌ</span>
-          <span class="line">بِاسْمِكِ السَّامِي، وَفِي أَرْجَائِهِ الأَلَقُ</span>
-        </div>
-        <div class="verse">
-          <span class="line">أَجْرَى الإِلَهُ عَلَيْكِ النُّورَ مُتَّصِلاً</span>
-          <span class="line">فَعَبْدُ نُورٍ سَنَا يَهْدِي وَيَنْطَلِقُ</span>
-        </div>
-        <div class="verse">
-          <span class="line">وَالرِّيمُ فِي طَرْفِهَا حُسْنٌ يُعَطِّرُنَا</span>
-          <span class="line">مَا أَبْدَعَ اللَّحْظَ فِي عَيْنَيْكِ يَأْتَلِقُ</span>
-        </div>
-        <div class="verse">
-          <span class="line">وَإِنْ تَسَامَى عَدُوٌّ رَامَ غَايَتَنَا</span>
-          <span class="line">سَحَقْتِ بِاسْمِ «إِسْحَاقَ» مَنْ مَرَقُوا</span>
-        </div>
-        <div class="verse">
-          <span class="line">وَلِلنَّجْوَى دُعَاءٌ لَا يَرُدُّ بِهِ</span>
-          <span class="line">رَبُّ السَّمَاوَاتِ مَنْ بِالصِّدْقِ قَدْ صَدَقُوا</span>
-        </div>
-        <div class="verse">
-          <span class="line">وَعُمْرُكِ المَيمُونُ فِي «عُمَرٍ» سَنَا</span>
-          <span class="line">رُكْنٌ وَسِتْرٌ، وَبِالإِحْسَانِ مُعْتَنِقُ</span>
-        </div>
-        <div class="verse">
-          <span class="line">هَذِي التَّهَانِي مِنَ الأَهْلِ الكِرَامِ لَكُمْ</span>
-          <span class="line">مِنْ آلِ بَيْتٍ لَهُمْ فِي الفَضْلِ مُرْتَفَقُ</span>
-        </div>
-        <div class="verse">
-          <span class="line">مِيلَادُكِ السَّعِيدُ عِيدٌ لِقَلْبِنَا</span>
-          <span class="line">دُمْتِ النَّعِيمَ الَّذِي فِي الرُّوحِ يَنْعَتِقُ</span>
-        </div>
-      </div>
-
-      <div class="actions-row">
-        <button id="replayBtn" class="soft-btn" type="button">إعادة ظهور الأبيات ببطء</button>
+      <div class="card-footer-actions">
+        <button id="replayBtn" class="replay-btn" type="button">إعادة ظهور الأبيات ببطء</button>
       </div>
     </article>
   </main>
 
-  <div class="music-bar">
-    <div class="music-info">
-      <div class="music-title">موسيقى المعايدة (birthday-music.mp3)</div>
-      <div id="musicStatus" class="music-sub">جاهزة للتشغيل</div>
+  <div class="audio-bar">
+    <div class="audio-meta">
+      <div class="audio-name">Babylone - Kahlet layoun كحلة العيون</div>
+      <div id="audioState" class="audio-state">جاهزة للتشغيل</div>
     </div>
-    <button id="toggleMusic" class="music-btn" type="button">تشغيل</button>
+    <button id="audioToggle" class="audio-btn" type="button">تشغيل</button>
   </div>
 
   <script>
-    const verses = Array.from(document.querySelectorAll('.verse'));
     const gate = document.getElementById('gate');
-    const openBtn = document.getElementById('openBtn');
+    const openSeal = document.getElementById('openSeal');
     const replayBtn = document.getElementById('replayBtn');
+    const verses = Array.from(document.querySelectorAll('.verse'));
     const music = document.getElementById('bgMusic');
-    const toggleMusic = document.getElementById('toggleMusic');
-    const musicStatus = document.getElementById('musicStatus');
+    const audioToggle = document.getElementById('audioToggle');
+    const audioState = document.getElementById('audioState');
 
-    let revealTimers = [];
+    let timers = [];
 
-    function clearRevealTimers() {
-      revealTimers.forEach((t) => clearTimeout(t));
-      revealTimers = [];
-    }
-
-    function revealSlowly() {
-      clearRevealTimers();
+    function revealVerses() {
+      timers.forEach((id) => clearTimeout(id));
+      timers = [];
       verses.forEach((v) => v.classList.remove('show'));
-      verses.forEach((v, idx) => {
-        const timer = setTimeout(() => {
-          v.classList.add('show');
-        }, 550 + idx * 1250);
-        revealTimers.push(timer);
+      verses.forEach((v, i) => {
+        const id = setTimeout(() => v.classList.add('show'), 650 + i * 1450);
+        timers.push(id);
       });
     }
 
-    async function playAudio() {
+    async function startMusic() {
       try {
-        music.volume = 0.75;
+        music.volume = 0.8;
         await music.play();
-        toggleMusic.textContent = 'إيقاف';
-        musicStatus.textContent = 'تعمل الآن';
+        audioToggle.textContent = 'إيقاف';
+        audioState.textContent = 'تعمل الآن';
       } catch {
-        toggleMusic.textContent = 'تشغيل';
-        musicStatus.textContent = 'ارفع ملف birthday-music.mp3 بجانب index.html';
+        audioToggle.textContent = 'تشغيل';
+        audioState.textContent = 'تأكد من وجود الملف بجانب index.html';
       }
     }
 
-    openBtn.addEventListener('click', async () => {
+    openSeal.addEventListener('click', async () => {
       gate.classList.add('hidden');
-      revealSlowly();
-      await playAudio();
+      document.body.classList.add('opened');
+      revealVerses();
+      await startMusic();
     });
 
     replayBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      revealSlowly();
+      revealVerses();
     });
 
-    toggleMusic.addEventListener('click', async () => {
+    audioToggle.addEventListener('click', async () => {
       if (music.paused) {
-        await playAudio();
+        await startMusic();
       } else {
         music.pause();
-        toggleMusic.textContent = 'تشغيل';
-        musicStatus.textContent = 'متوقفة';
+        audioToggle.textContent = 'تشغيل';
+        audioState.textContent = 'متوقفة';
       }
     });
-
-    // غبار ذهبي هادئ في الخلفية
-    const canvas = document.getElementById('sparkles');
-    const ctx = canvas.getContext('2d');
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
-
-    window.addEventListener('resize', () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    });
-
-    const dots = Array.from({ length: 48 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 0.9 + Math.random() * 2.2,
-      vy: -0.18 - Math.random() * 0.35,
-      vx: -0.15 + Math.random() * 0.3,
-      phase: Math.random() * Math.PI * 2
-    }));
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      dots.forEach((d) => {
-        d.x += d.vx;
-        d.y += d.vy;
-        d.phase += 0.025;
-        if (d.y < -12) { d.y = h + 12; d.x = Math.random() * w; }
-        const alpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(d.phase));
-        ctx.fillStyle = `rgba(244, 214, 138, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      requestAnimationFrame(draw);
-    }
-    draw();
   </script>
 </body>
 </html>
